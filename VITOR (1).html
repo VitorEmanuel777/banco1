@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Vitor | Premium Banking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            /* Transparente para efeito vidro */
+            --primary: #6366f1;
+            /* Indigo */
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --text-white: #f8fafc;
+            --text-gray: #94a3b8;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            /* Fundo abstrato profissional */
+            background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 20%);
+            color: var(--text-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- DASHBOARD CONTAINER --- */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            /* Esquerda maior que direita */
+            gap: 24px;
+            width: 100%;
+            max-width: 1000px;
+            height: 600px;
+            /* Altura fixa para layout app */
+        }
+
+        @media (max-width: 850px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+        }
+
+        /* --- CARDS COM EFEITO VIDRO (GLASSMORPHISM) --- */
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- SEÇÃO ESQUERDA: BANCO VITOR --- */
+        .branding {
+            margin-bottom: 30px;
+        }
+
+        .branding h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .branding span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Cartão de Crédito Visual */
+        .credit-card {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .credit-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+
+        .card-chip {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .card-number {
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Inputs e Controles */
+        .control-area {
+            margin-top: auto;
+            /* Empurra para baixo */
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group span {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+            border: 1px solid #334155;
+            padding: 16px 16px 16px 45px;
+            /* Espaço para o R$ */
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button {
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, filter 0.2s;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-dep {
+            background-color: var(--accent-green);
+        }
+
+        .btn-dep:hover {
+            background-color: #059669;
+        }
+
+        .btn-sac {
+            background-color: var(--accent-red);
+        }
+
+        .btn-sac:hover {
+            background-color: #dc2626;
+        }
+
+        /* --- SEÇÃO DIREITA: EXTRATO --- */
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .log-header h3 {
+            font-size: 1rem;
+            color: var(--text-gray);
+        }
+
+        .saldo-display {
+            text-align: right;
+        }
+
+        .saldo-display span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        .saldo-display strong {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .transaction-list {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 5px;
+        }
+
+        /* Scrollbar personalizada */
+        .transaction-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .transaction-list::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        .t-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 3px solid transparent;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .t-deposito {
+            border-color: var(--accent-green);
+        }
+
+        .t-saque {
+            border-color: var(--accent-red);
+        }
+
+        .t-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .t-info p {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        .t-valor {
+            font-weight: 700;
+            font-family: monospace;
+        }
+
+        .val-green {
+            color: var(--accent-green);
+        }
+
+        .val-red {
+            color: var(--accent-red);
+        }
+
+        /* --- TOAST NOTIFICATION (Mensagem flutuante) --- */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .toast {
+            background: #1e293b;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideLeft 0.3s ease;
+            min-width: 250px;
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast-success {
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .toast-error {
+            border-left: 4px solid var(--accent-red);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="toast-container"></div>
+
+    <div class="dashboard-container">
+
+        <div class="glass-panel">
+            <div class="branding">
+                <span>Internet Banking</span>
+                <h1>Banco Vitor</h1>
+            </div>
+
+            <div class="credit-card">
+                <div class="card-chip"></div>
+                <div class="card-number">•••• •••• •••• 8842</div>
+                <div class="card-details">
+                    <div>Titular<br><strong>Vitor Client</strong></div>
+                    <div>Validade<br><strong>12/30</strong></div>
+                </div>
+            </div>
+
+            <div class="control-area">
+                <div class="input-group">
+                    <span>R$</span>
+                    <input type="number" id="valorInput" placeholder="0.00">
+                </div>
+                <div class="btn-row">
+                    <button class="btn-dep" onclick="processar('deposito')">
+                        Depositar (-5%)
+                    </button>
+                    <button class="btn-sac" onclick="processar('saque')">
+                        Sacar (-10%)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel">
+            <div class="log-header">
+                <h3>Histórico de Transações</h3>
+                <div class="saldo-display">
+                    <span>Saldo Total</span>
+                    <strong id="displaySaldo">R$ 0,00</strong>
+                </div>
+            </div>
+
+            <div class="transaction-list" id="listaTransacoes">
+                <div style="text-align: center; margin-top: 50px; color: var(--text-gray); font-size: 0.9rem;">
+                    Nenhuma movimentação recente.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let saldoAtual = 0;
+
+        // Utilitário para formatar dinheiro
+        const formatarMoeda = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        // Função de Notificação (Toast)
+        function mostrarToast(mensagem, tipo) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            // Define ícone e classe baseada no tipo
+            const icone = tipo === 'success' ? '✅' : '⚠️';
+            const classe = tipo === 'success' ? 'toast-success' : 'toast-error';
+
+            toast.className = `toast ${classe}`;
+            toast.innerHTML = `<span>${icone}</span> <span>${mensagem}</span>`;
+
+            container.appendChild(toast);
+
+            // Remove a notificação após 3 segundos
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function atualizarSaldoVisual() {
+            const display = document.getElementById('displaySaldo');
+            display.innerText = formatarMoeda(saldoAtual);
+
+            // Muda cor se negativo
+            if (saldoAtual < 0) {
+                display.style.color = "#ef4444"; // Vermelho Neon
+            } else {
+                display.style.color = "#fff"; // Branco
+            }
+        }
+
+        function processar(tipo) {
+            const input = document.getElementById('valorInput');
+            const valor = parseFloat(input.value);
+
+            // Validação
+            if (isNaN(valor) || valor <= 0) {
+                mostrarToast("Insira um valor válido!", "error");
+                return;
+            }
+
+            let valorMovimentado = 0;
+            let taxa = 0;
+            let nomeOperacao = "";
+            let classeCss = "";
+
+            if (tipo === 'deposito') {
+                // Regra: Cobra 5% do depósito
+                taxa = valor * 0.05;
+                let valorLiquido = valor - taxa;
+                saldoAtual += valorLiquido;
+
+                valorMovimentado = valorLiquido;
+                nomeOperacao = "Depósito Recebido";
+                classeCss = "t-deposito";
+
+                mostrarToast(`Depósito realizado! Taxa: ${formatarMoeda(taxa)}`, "success");
+            } else {
+                // Regra: Cobra 10% do saque (Sem limites, saldo fica negativo)
+                taxa = valor * 0.10;
+                let custoTotal = valor + taxa;
+                saldoAtual -= custoTotal;
+
+                valorMovimentado = custoTotal;
+                nomeOperacao = "Saque Realizado";
+                classeCss = "t-saque";
+
+                mostrarToast(`Saque efetuado! Taxa: ${formatarMoeda(taxa)}`, "success");
+            }
+
+            adicionarAoExtrato(nomeOperacao, taxa, valorMovimentado, tipo);
+            atualizarSaldoVisual();
+
+            input.value = "";
+            input.focus();
+        }
+
+        function adicionarAoExtrato(titulo, taxa, valor, tipo) {
+            const lista = document.getElementById('listaTransacoes');
+
+            // Limpa mensagem de "vazio" na primeira vez
+            if (lista.innerText.includes("Nenhuma movimentação")) {
+                lista.innerHTML = "";
+            }
+
+            const agora = new Date();
+            const hora = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+            const div = document.createElement('div');
+            // Define estilo baseado se é deposito ou saque
+            const estiloBorda = tipo === 'deposito' ? 't-deposito' : 't-saque';
+            const corValor = tipo === 'deposito' ? 'val-green' : 'val-red';
+            const sinal = tipo === 'deposito' ? '+' : '-';
+
+            div.className = `t-item ${estiloBorda}`;
+            div.innerHTML = `
+                <div class="t-info">
+                    <h4>${titulo}</h4>
+                    <p>${hora} • Taxa aplicada: ${formatarMoeda(taxa)}</p>
+                </div>
+                <div class="t-valor ${corValor}">
+                    ${sinal} ${formatarMoeda(valor)}
+                </div>
+            `;
+
+            // Insere no topo
+            lista.prepend(div);
+        }
+    </script>
+</body>
+
+</html>
